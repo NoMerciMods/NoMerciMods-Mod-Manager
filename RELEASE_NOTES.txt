@@ -1,0 +1,24 @@
+NoMerciMods Mod Manager v4.0.0 RC1 — Windows x64
+
+Release candidate built directly from v3.5.18. Standalone, unsigned executable; no installer or extra software required. Existing Zelda-themed UI, Nightly profiles, mod handling, controller mapping and update checking are retained.
+
+NEW
+- Emulator runtime cheat text support with build-ID filenames and structural validation; supports mixed RomFS/IPS/cheat packages. Actual in-game compatibility depends on the emulator and game build.
+- Versioned executable and data directory names for supported emulator families.
+- Mako's documented Hookshot executable uses the existing Hookshot path; no independent Mako adapter.
+- Safe, explicitly configured absolute local HOS_MODS directories for Longshot/Hookshot; only existing dedicated direct children of the installation. Global, external, relative and ambiguous paths remain rejected.
+- Expanded native save-account discovery for Triforce, NX2navi, HeyListen and ReLink when recognized save format and account structure match.
+- Free-space check before local mod staging; game executable/path revalidation; fail-closed process enumeration.
+- Persistent, bounded, seven-day unfiltered GameBanana catalog cache; downloads require a successful live request. Startup update checks unchanged.
+
+VALIDATION
+353 tests/subtests passed, 0 failed, 2 optional actual Trainer fixture tests skipped (archives unavailable). Linux race checks and go vet passed. Windows GUI and test binaries cross-compiled. Two independent Windows GUI compilations were byte-identical. Compiler: Go 1.23.2; supported-toolchain download failed due to environment network restrictions. Live Windows, GameBanana, Kaspersky and game/save tests remain outstanding.
+
+COMPATIBILITY LIMITS
+- Nightly: existing supported profile mechanism unchanged; do not use older manager versions to switch a library migrated by newer builds.
+- Standalone Longshot/Hookshot/Mako, Triforce, NX2navi, HeyListen, ReLink: recognized native layouts, RomFS installation and recognized account save adapter. Standalone arbitrary code patch/cheat packages must use their native loader.
+- Emulator families: Lichii/Switch2, Fritchii, Eden, Eglantine, Orchid, CheezyEmu, Selevet, PokeDinner, Hortensia and other matching known folders. Detection does not guarantee that an emulator can run this game; ordinary Yuzu/Ryujinx are not asserted compatible. Emulator support is structural, not certified on each fork.
+- The save adapter does not support arbitrary proprietary formats or every custom location; 32 MiB import limit is unchanged. Back up important saves externally and close games before changing profiles. Native and emulator import/export tested with synthetic fixtures, not real game saves. No automatic save merge.
+- Unknown executable names, unrestricted custom mod roots, ARM64/Linux manager builds, and console/mobile manager support are outside this release. WinHTTP still follows Windows security policy; Kaspersky restrictions may persist. No exclusions, disabled certificate checks, or antivirus bypass added.
+
+Before stable release: test a clean Windows installation, actual Nightly and standalone save/launch cycles, Lichii/Fritchii save switching, Hookshot/Triforce/NX2navi mod lifecycle, actual Trainer and Autoplayer packages, GameBanana downloads with normal security policies, and a supported Go toolchain. Retain v3.5.18 and separately export important saves before testing.
